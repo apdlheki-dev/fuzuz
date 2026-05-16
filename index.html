@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفع PDF</title>
+
+<style>
+body{
+font-family: Arial;
+background:#111;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.box{
+background:#1e1e1e;
+padding:30px;
+border-radius:15px;
+width:320px;
+text-align:center;
+}
+
+button{
+background:#6c63ff;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+margin-top:15px;
+}
+
+.info{
+margin-top:20px;
+background:#2a2a2a;
+padding:10px;
+border-radius:10px;
+display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>رفع ملف PDF</h2>
+
+<input type="file" id="pdfInput" accept=".pdf">
+
+<div class="info" id="fileInfo"></div>
+
+<button onclick="startQuiz()">بدء الاختبار</button>
+</div>
+
+<script>
+
+let uploadedFile = null;
+
+document.getElementById('pdfInput').addEventListener('change', function(event){
+
+const file = event.target.files[0];
+
+if(!file){
+alert('لم يتم اختيار ملف');
+return;
+}
+
+if(file.type !== 'application/pdf'){
+alert('اختر ملف PDF فقط');
+return;
+}
+
+uploadedFile = file;
+
+const info = document.getElementById('fileInfo');
+
+info.style.display = 'block';
+
+info.innerHTML = `
+<b>تم رفع الملف بنجاح ✅</b><br><br>
+الاسم: ${file.name}<br>
+الحجم: ${(file.size / 1024 / 1024).toFixed(2)} MB
+`;
+
+});
+
+function startQuiz(){
+
+if(!uploadedFile){
+alert('لم يتم رفع ملف PDF');
+return;
+}
+
+alert('تم تشغيل الاختبار بنجاح 🎉');
+
+}
+
+</script>
+
+</body>
+</html>
